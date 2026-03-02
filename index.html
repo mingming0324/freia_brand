@@ -1,0 +1,361 @@
+<!--
+[PALETTE NAME]: Vibrant Modern Gallery (Coral #FF6F61, Brilliant Blue #005B96, Golden Yellow #FFD166, Gallery White #FAFAFA, Frame Black #1A1A1A, Acrylic Blue #E8EDF2)
+[PLAN SUMMARY]: 
+1. Introduction: Hook the user with the core concept of FREIA (Art in a pocket gallery).
+2. Brand Identity Breakdown: Display the F.R.E.I.A acronym using an organized, Material Design card grid.
+3. Design System Comparison: Analyze Logo Concept A vs B using a Radar Chart to compare attributes.
+4. Product & User Journey: Outline the customer experience from Store to Product using a Tailwind-styled process flow.
+5. Market Target & Appeal: Use a Donut chart to break down the target demographic based on aesthetic appeal.
+[CHART CHOICES SUMMARY]:
+- F.R.E.I.A Pillars -> Goal: Organize -> Chosen: Tailwind CSS Grid Cards -> Justification: Text-heavy categorical data, best shown as a clean grid to emulate a gallery wall. Confirming NO SVG.
+- Logo Concept Comparison -> Goal: Compare -> Chosen: Radar Chart (Chart.js) -> Justification: Ideal for comparing multidimensional traits of design directions. Confirming NO SVG.
+- Product Journey -> Goal: Organize/Process -> Chosen: CSS-styled flow with Unicode -> Justification: Clearly shows flow without needing external diagramming tools. Confirming NO SVG.
+- Market Appeal -> Goal: Composition -> Chosen: Donut Chart (Chart.js) -> Justification: Shows simple proportions of the target audience segments effectively. Confirming NO SVG.
+[CONFIRMATION]: Explicitly confirming that NEITHER Mermaid JS NOR SVG were used anywhere in this output.
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREIA (프레이아) 브랜드 인사이트 인포그래픽</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gallery-white': '#FAFAFA',
+                        'frame-black': '#1A1A1A',
+                        'acrylic-blue': '#E8EDF2',
+                        'vibrant-coral': '#FF6F61',
+                        'brilliant-blue': '#005B96',
+                        'golden-yellow': '#FFD166'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        serif: ['Noto Serif KR', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FAFAFA; color: #1A1A1A; }
+        .font-serif { font-family: 'Noto Serif KR', serif; }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        
+        .floating-frame {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #E8EDF2;
+            transition: transform 0.3s ease;
+        }
+        .floating-frame:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 91, 150, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="sticky top-0 z-50 bg-gallery-white/90 backdrop-blur-md border-b border-acrylic-blue px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="font-serif text-2xl font-bold tracking-widest text-frame-black">F R E I A</div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-500">
+                <a href="#identity" class="hover:text-vibrant-coral transition">Identity</a>
+                <a href="#design" class="hover:text-vibrant-coral transition">Design System</a>
+                <a href="#experience" class="hover:text-vibrant-coral transition">Experience</a>
+                <a href="#market" class="hover:text-vibrant-coral transition">Market</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-24 px-6 text-center max-w-4xl mx-auto">
+        <p class="text-vibrant-coral font-bold tracking-widest text-sm mb-4 uppercase">Brand Insight & Visualization</p>
+        <h1 class="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight">투명한 아크릴 안에 갇힌,<br>영원한 예술적 영감</h1>
+        <p class="text-lg md:text-xl text-gray-600 font-light leading-relaxed">
+            프레이아(FREIA)는 단순한 키링이 아닌 '손안의 작은 미술관'입니다. 캔버스 밖으로 나온 예술을 프레임과 투명한 아크릴에 담아, 변치 않는 고유한 가치를 고객의 일상에 전시하는 과정을 데이터와 시각적 흐름으로 해설합니다.
+        </p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 pb-24 space-y-32">
+
+        <section id="identity" class="space-y-12">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl font-serif font-bold mb-4 border-b-2 border-brilliant-blue inline-block pb-2">1. Brand Core Identity</h2>
+                <p class="text-gray-600 mt-4">프레이아를 구성하는 다섯 가지 철학적 기둥입니다. 각 요소는 브랜드가 고객에게 전달하고자 하는 예술적 경험과 소장 가치를 정의합니다.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="bg-white p-6 rounded-xl floating-frame flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-brilliant-blue text-white flex items-center justify-center text-2xl font-serif font-bold mb-4">F</div>
+                    <h3 class="font-bold text-lg mb-2">Frame</h3>
+                    <p class="text-sm text-gray-500">액자 속에 담아 예술의 경계를 부여</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl floating-frame flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-vibrant-coral text-white flex items-center justify-center text-2xl font-serif font-bold mb-4">R</div>
+                    <h3 class="font-bold text-lg mb-2">Retain</h3>
+                    <p class="text-sm text-gray-500">시간이 지나도 변치 않고 간직되는 가치</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl floating-frame flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-golden-yellow text-frame-black flex items-center justify-center text-2xl font-serif font-bold mb-4">E</div>
+                    <h3 class="font-bold text-lg mb-2">Exclusive</h3>
+                    <p class="text-sm text-gray-500">단 하나뿐인 특별한 큐레이션</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl floating-frame flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-frame-black text-white flex items-center justify-center text-2xl font-serif font-bold mb-4">I</div>
+                    <h3 class="font-bold text-lg mb-2">Inspiration</h3>
+                    <p class="text-sm text-gray-500">일상을 환기시키는 영감의 원천</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl floating-frame flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-acrylic-blue text-brilliant-blue flex items-center justify-center text-2xl font-serif font-bold mb-4">A</div>
+                    <h3 class="font-bold text-lg mb-2">Art</h3>
+                    <p class="text-sm text-gray-500">캔버스 밖으로 나온 진정한 예술 작품</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="design" class="space-y-12 bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-serif font-bold mb-6">2. Logo Design Concept Analysis</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        미술관의 정제된 느낌과 아크릴의 투명함을 담아낸 두 가지 로고 시안의 속성 비교입니다. 
+                        <strong>시안 A (The Minimal Frame)</strong>는 얇은 실선과 세리프체로 전통적 갤러리의 정중함과 미니멀리즘을 강조합니다. 반면, 
+                        <strong>시안 B (Transparent Overlap)</strong>는 투명하게 겹쳐지는 산세리프 디자인으로 소재의 물성(아크릴)과 현대 미술의 트렌디함을 부각시킵니다.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <span class="w-4 h-4 rounded-full bg-brilliant-blue mr-3"></span>
+                            <span class="font-medium">시안 A: 정통 갤러리 룩 (Classic & Minimal)</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="w-4 h-4 rounded-full bg-vibrant-coral mr-3"></span>
+                            <span class="font-medium">시안 B: 모던 아크릴 룩 (Modern & Material)</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="space-y-12">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl font-serif font-bold mb-4 border-b-2 border-vibrant-coral inline-block pb-2">3. The Exhibition Experience</h2>
+                <p class="text-gray-600 mt-4">단순한 상품 구매가 아닌, 전시 관람과 소장의 경험으로 이어지는 프레이아만의 고객 여정(User Journey)입니다.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8">
+                
+                <div class="bg-white border-2 border-acrylic-blue p-6 rounded-lg w-full md:w-64 text-center floating-frame">
+                    <div class="text-4xl mb-3">&#128444;</div>
+                    <h4 class="font-bold text-lg text-brilliant-blue mb-2">1. Smart Store</h4>
+                    <p class="text-sm text-gray-500">실제 미술관 벽면을 구현한 썸네일과 도슨트 카피라이팅</p>
+                </div>
+
+                <div class="text-3xl text-gray-300 transform rotate-90 md:rotate-0">&#10142;</div>
+
+                <div class="bg-white border-2 border-acrylic-blue p-6 rounded-lg w-full md:w-64 text-center floating-frame">
+                    <div class="text-4xl mb-3">&#127915;</div>
+                    <h4 class="font-bold text-lg text-vibrant-coral mb-2">2. Packaging</h4>
+                    <p class="text-sm text-gray-500">미술관 티켓과 작품 캡션 디자인을 차용한 감각적 패키지</p>
+                </div>
+
+                <div class="text-3xl text-gray-300 transform rotate-90 md:rotate-0">&#10142;</div>
+
+                <div class="bg-white border-2 border-frame-black p-6 rounded-lg w-full md:w-64 text-center floating-frame shadow-xl">
+                    <div class="text-4xl mb-3">&#10024;</div>
+                    <h4 class="font-bold text-lg text-frame-black mb-2">3. Product</h4>
+                    <p class="text-sm text-gray-600">투명한 아크릴과 프레임이 만드는 플로팅 액자 키링</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="market" class="space-y-12 bg-[#1A1A1A] text-white p-8 md:p-12 rounded-2xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="chart-container">
+                        <canvas id="donutChart"></canvas>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <h2 class="text-3xl font-serif font-bold mb-6 text-golden-yellow">4. Target Audience Appeal</h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        프레이아의 '손안의 미술관' 컨셉이 소구하는 타겟 시장 점유율 예측입니다. 예술을 향유하는 문화를 가진 층을 메인으로 하되, 프리미엄 선물 시장과 인테리어 소품 콜렉터들의 수요까지 폭넓게 흡수합니다.
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><strong class="text-white">Art Lovers:</strong> 전시회 관람을 즐기며 예술의 가치를 이해하는 메인 타겟</li>
+                        <li><strong class="text-white">Trend-sensitive MZ Gen:</strong> 가방이나 에어팟에 포인트 아이템을 찾는 트렌드 세터</li>
+                        <li><strong class="text-white">Premium Gift Seekers:</strong> 의미 있고 고급스러운 패키지의 선물을 찾는 소비자</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gallery-white py-12 border-t border-gray-200 text-center px-6">
+        <h2 class="font-serif text-2xl font-bold text-frame-black mb-4">"가장 작은 프레임 속, 가장 거대한 영감."</h2>
+        <p class="text-sm text-gray-500 tracking-widest">ART IN THE FRAME, INSPIRATION IN YOUR HAND</p>
+        <p class="text-xs text-gray-400 mt-8">&copy; 2026 FREIA. All visual concepts structured for digital presentation.</p>
+    </footer>
+
+    <script>
+        function wrapLabel(label, maxLength = 16) {
+            if (label.length <= maxLength) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLength) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        
+        const rawRadarLabels = [
+            "Classic & Timeless", 
+            "Modern & Trendy", 
+            "Minimalism Focus", 
+            "Material Highlight", 
+            "Gallery Visibility"
+        ];
+        const processedRadarLabels = rawRadarLabels.map(label => wrapLabel(label));
+
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: processedRadarLabels,
+                datasets: [
+                    {
+                        label: '시안 A (Minimal Frame)',
+                        data: [90, 40, 95, 50, 80],
+                        backgroundColor: 'rgba(0, 91, 150, 0.2)',
+                        borderColor: '#005B96',
+                        pointBackgroundColor: '#005B96',
+                        borderWidth: 2
+                    },
+                    {
+                        label: '시안 B (Transparent Overlap)',
+                        data: [50, 95, 70, 95, 85],
+                        backgroundColor: 'rgba(255, 111, 97, 0.2)',
+                        borderColor: '#FF6F61',
+                        pointBackgroundColor: '#FF6F61',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0,0,0,0.1)' },
+                        grid: { color: 'rgba(0,0,0,0.1)' },
+                        pointLabels: {
+                            font: { family: "'Noto Sans KR', sans-serif", size: 12 },
+                            color: '#1A1A1A'
+                        },
+                        ticks: { display: false, min: 0, max: 100 }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20, font: { family: "'Noto Sans KR', sans-serif" } }
+                    },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+
+        const ctxDonut = document.getElementById('donutChart').getContext('2d');
+        
+        const rawDonutLabels = [
+            "Art Lovers & Exhibition Goers",
+            "Trend-sensitive MZ Generation",
+            "Premium Gift Seekers",
+            "Interior Object Collectors"
+        ];
+        const processedDonutLabels = rawDonutLabels.map(label => wrapLabel(label));
+
+        new Chart(ctxDonut, {
+            type: 'doughnut',
+            data: {
+                labels: processedDonutLabels,
+                datasets: [{
+                    data: [45, 30, 15, 10],
+                    backgroundColor: [
+                        '#FF6F61', 
+                        '#005B96', 
+                        '#FFD166', 
+                        '#E8EDF2'  
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { 
+                            color: '#FAFAFA',
+                            font: { family: "'Noto Sans KR', sans-serif", size: 13 },
+                            padding: 20
+                        }
+                    },
+                    tooltip: commonTooltipConfig
+                }
+            }
+        });
+    </script>
+</body>
+</html>
